@@ -1,13 +1,13 @@
 name: Release
 
-# Manual build of the plugin for Unreal Engine 5.8, published as a GitHub release.
+# Manual build of the plugin for Unreal Engine 5.9, published as a GitHub release.
 # Run from the Actions tab and enter the release name/tag (e.g. v1.2.0).
 #
 # Only runs on the NorwinLabs fork; it never runs (or releases) on the upstream repo.
 #
-# Needs a self-hosted Windows runner labelled `ue-5.8`. The engine is found at the
-# repository variable UE_ROOT_5_8, falling back to
-# C:\Program Files\Epic Games\UE_5.8.
+# Needs a self-hosted Windows runner labelled `ue-5.9`. The engine is found at the
+# repository variable UE_ROOT_5_9, falling back to
+# C:\Program Files\Epic Games\UE_5.9.
 
 on:
   workflow_dispatch:
@@ -25,21 +25,21 @@ permissions:
 
 env:
   PLUGIN_NAME: UnrealFastNoise2
-  UE_VERSION: '5.8'
+  UE_VERSION: '5.9'
   RELEASE_VERSION: ${{ github.event.inputs.version }}
 
 jobs:
   release:
-    name: Build and release (UE 5.8)
+    name: Build and release (UE 5.9)
     if: github.repository == 'NorwinLabs/UnrealFastNoise2'
-    runs-on: [self-hosted, windows, ue-5.8]
+    runs-on: [self-hosted, windows, ue-5.9]
     steps:
       - uses: actions/checkout@v4
 
       - name: Locate engine
         shell: pwsh
         run: |
-          $root = '${{ vars.UE_ROOT_5_8 }}'
+          $root = '${{ vars.UE_ROOT_5_9 }}'
           if (-not $root) { $root = "C:\Program Files\Epic Games\UE_$env:UE_VERSION" }
           if (-not (Test-Path "$root\Engine\Build\BatchFiles\RunUAT.bat")) {
             throw "Unreal Engine $env:UE_VERSION not found at $root"
@@ -83,5 +83,5 @@ jobs:
           generate_release_notes: true
           files: ${{ env.ZIP_NAME }}
           body: |
-            Prebuilt plugin package for Unreal Engine 5.8.
+            Prebuilt plugin package for Unreal Engine 5.9.
             Extract the zip into your project's `Plugins` folder.
